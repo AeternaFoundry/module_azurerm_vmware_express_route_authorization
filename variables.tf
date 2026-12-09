@@ -4,11 +4,21 @@ Map of vmware_express_route_authorizations, attributes below
 Required:
     - name
     - private_cloud_id
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
     name             = string
     private_cloud_id = string
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
